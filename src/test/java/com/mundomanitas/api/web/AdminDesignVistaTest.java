@@ -172,12 +172,12 @@ class AdminDesignVistaTest {
                 .contains("data-monitoreo-errores-count")
                 .contains("textContent")
                 .doesNotContain("innerHTML");
-        assertThat(css).contains(".admin-line--trafico {")
-                .contains(".admin-line--latencia {")
-                .contains(".monitor-capa.is-bad {")
-                .contains(".monitor-recurso-linea.is-cpu {")
-                .contains(".admin-franja.is-bad {")
-                .contains("@media (prefers-reduced-motion: reduce)");
+        assertThat(css).contains(".monitor-recurso-linea.is-cpu {")
+                .contains(".monitor-trazo {")
+                .contains(".monitor-crosshair {")
+                .contains("@media (prefers-reduced-motion: reduce)")
+                .doesNotContain(".admin-line--trafico {")
+                .doesNotContain(".admin-franja.is-bad {");
     }
 
     private static int indexOf(String text, String needle) {

@@ -6,7 +6,6 @@
     if (!root) return;
 
     const SVG = "http://www.w3.org/2000/svg";
-    const CONFIG = { izquierda: 48, derecha: 930, arriba: 30, abajo: 210 };
     const CONFIG_ACTIVIDAD = { izquierda: 40, derecha: 860, arriba: 40, abajo: 210 };
     const CONFIG_RECURSO = { izquierda: 8, derecha: 292, arriba: 12, abajo: 112 };
     const MUESTRAS_RECURSO = 60;
@@ -327,54 +326,6 @@
     };
 
     const configurarGraficos = () => {
-        const graficoTrafico = uno("[data-grafico-trafico]");
-        if (graficoTrafico) {
-            graficoTrafico.addEventListener("pointermove", (evento) => {
-                if (!instantanea) return;
-                const etiquetas = Array.isArray(instantanea.etiquetas) ? instantanea.etiquetas : [];
-                const indice = indicePuntero(evento, graficoTrafico, 960, CONFIG, etiquetas.length);
-                if (indice < 0) return;
-                crosshair("[data-crosshair-trafico]", indice, etiquetas.length, CONFIG);
-                const exito = alinear(instantanea.serieExitosas, etiquetas.length)[indice];
-                const redirect = alinear(instantanea.serieRedirecciones, etiquetas.length)[indice];
-                const cliente = alinear(instantanea.serieErroresCliente, etiquetas.length)[indice];
-                const servidor = alinear(instantanea.serieErroresServidor, etiquetas.length)[indice];
-                mostrarTooltip(evento, [
-                    etiquetas[indice] || "",
-                    exito + " correctas · " + redirect + " redirecciones",
-                    cliente + " errores 4xx · " + servidor + " errores 5xx",
-                    "Total " + (exito + redirect + cliente + servidor) + " peticiones"
-                ]);
-            });
-            graficoTrafico.addEventListener("pointerleave", () => {
-                ocultarCrosshair("[data-crosshair-trafico]");
-                ocultarTooltip();
-            });
-        }
-
-        const graficoLatencia = uno("[data-grafico-latencia]");
-        if (graficoLatencia) {
-            graficoLatencia.addEventListener("pointermove", (evento) => {
-                if (!instantanea) return;
-                const etiquetas = Array.isArray(instantanea.etiquetas) ? instantanea.etiquetas : [];
-                const indice = indicePuntero(evento, graficoLatencia, 960, CONFIG, etiquetas.length);
-                if (indice < 0) return;
-                crosshair("[data-crosshair-latencia]", indice, etiquetas.length, CONFIG);
-                const p50 = alinear(instantanea.serieLatenciaP50, etiquetas.length)[indice];
-                const p95 = alinear(instantanea.serieLatencia, etiquetas.length)[indice];
-                const p99 = alinear(instantanea.serieLatenciaP99, etiquetas.length)[indice];
-                mostrarTooltip(evento, [
-                    etiquetas[indice] || "",
-                    "p50 " + p50 + " ms · p95 " + p95 + " ms",
-                    "p99 " + p99 + " ms"
-                ]);
-            });
-            graficoLatencia.addEventListener("pointerleave", () => {
-                ocultarCrosshair("[data-crosshair-latencia]");
-                ocultarTooltip();
-            });
-        }
-
         const graficoActividad = uno("[data-grafico-actividad]");
         if (graficoActividad) {
             graficoActividad.addEventListener("pointermove", (evento) => {

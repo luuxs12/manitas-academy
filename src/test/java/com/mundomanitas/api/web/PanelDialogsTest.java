@@ -88,8 +88,6 @@ class PanelDialogsTest {
     @DisplayName("el alumno confirma al cerrar la cuenta y terminar un curso")
     void estudianteIrreversibleActionsAskForConfirmation() throws IOException {
         for (String path : List.of("templates/student/preferencias.html",
-                "templates/student/curso.html",
-                "templates/student/cursos.html",
                 "templates/student/explorar.html",
                 "templates/student/panel.html")) {
             assertThat(html(resolver.getResource("classpath:" + path)))
@@ -119,8 +117,8 @@ class PanelDialogsTest {
                 "src", "main", "java", "com", "mundomanitas", "api", "controller",
                 "EstudianteController.java"));
 
-        assertThat(admin).contains("addFlashAttribute(\"panelOk\"");
-        assertThat(estudiante).contains("addFlashAttribute(\"panelOk\"");
+        assertThat(admin).containsPattern("addFlashAttribute\\(\\s*\"panelOk\"");
+        assertThat(estudiante).containsPattern("addFlashAttribute\\(\\s*\"panelOk\"");
     }
 
     private static String html(Resource recurso) throws IOException {

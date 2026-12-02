@@ -38,9 +38,9 @@
 (() => {
     const marcarActiva = (card) => {
         if (!card) return;
-        document.querySelectorAll(".syllabus-item.is-activo")
-                .forEach((otra) => otra.classList.remove("is-activo"));
-        card.classList.add("is-activo");
+        document.querySelectorAll(".syllabus-item.is-active")
+                .forEach((otra) => otra.classList.remove("is-active"));
+        card.classList.add("is-active");
     };
 
     const cargar = (url, card) => {

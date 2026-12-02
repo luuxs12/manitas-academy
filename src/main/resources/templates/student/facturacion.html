@@ -53,7 +53,7 @@
                         <h3 th:text="${opcion.label}">Mensual</h3>
                         <span class="panel-plan-price" th:text="${opcion.priceLabel()}">S/ 29 al mes</span>
                         <p>Catálogo completo durante todo el período pagado.</p>
-                        <button type="button" class="btn btn-primary" th:if="${pagoEnabled}"
+                        <button type="button" class="btn btn-solid" th:if="${pagoEnabled}"
                                 th:attr="data-checkout-plan=${opcion.name()}" th:text="${'Comprar ' + opcion.label}">Comprar</button>
                         <span class="panel-plan-tag" th:if="${usuarioActual.plan() == opcion}">Plan actual</span>
                     </article>
@@ -86,7 +86,7 @@
                 </div>
 
                 <div class="panel-scroll" th:if="${!#lists.isEmpty(payments)}">
-                    <table class="panel-payments">
+                    <table class="panel-payments" aria-label="Historial de pagos">
                         <thead>
                         <tr>
                             <th scope="col">Fecha</th>

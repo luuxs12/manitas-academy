@@ -13,7 +13,7 @@
         <article class="syllabus-item"
                  th:id="'syllabus-' + ${item.id()}"
                  th:attr="aria-labelledby='syllabus-title-' + ${item.id()}"
-                 th:classappend="${((selectedId != null and item.origenId() != null and selectedId == item.origenId()) or (selectedItemId != null and item.id() == selectedItemId) ? ' is-activo' : '') + (item.visto() ? ' is-done' : '')}">
+                 th:classappend="${((selectedId != null and item.origenId() != null and selectedId == item.origenId()) or (selectedItemId != null and item.id() == selectedItemId) ? ' is-active' : '') + (item.visto() ? ' is-done' : '')}">
             <div class="syllabus-item-top">
                 <span class="syllabus-item-type" th:text="${item.type()}"></span>
                 <span class="admin-status" th:if="${item.type() == 'VIDEO_LSP'}">LSP</span>

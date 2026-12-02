@@ -21,8 +21,8 @@
                 </div>
             </div>
             <div class="panel-card admin-card admin-table-wrap">
-                <table class="admin-table">
-                    <thead><tr><th>Fecha</th><th>Quién</th><th>Acción</th><th>Entidad / detalle</th></tr></thead>
+                <table class="admin-table" aria-label="Registro de auditoría">
+                    <thead><tr><th scope="col">Fecha</th><th scope="col">Quién</th><th scope="col">Acción</th><th scope="col">Entidad / detalle</th></tr></thead>
                     <tbody>
                     <tr th:each="evento : ${page.content}">
                         <td th:text="${evento.when()}">01/01/2026 10:00</td>

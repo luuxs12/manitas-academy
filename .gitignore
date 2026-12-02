@@ -63,3 +63,6 @@ uploads/
 .agents/
 .neon
 node_modules/
+
+.vercel
+.env*

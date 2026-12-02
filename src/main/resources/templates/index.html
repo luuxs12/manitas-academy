@@ -16,7 +16,7 @@
             <div class="hero-bg" aria-hidden="true">
                 <video class="hero-video"
                        autoplay muted loop playsinline preload="auto"
-                       poster="/img/hero-poster.jpg">
+                       th:poster="@{/img/hero-poster.jpg}">
                     <source th:src="@{/video/hero.mp4}" type="video/mp4">
                 </video>
                 <span class="hero-scrim"></span>

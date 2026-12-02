@@ -12,7 +12,7 @@
         <ul class="ui-dialog-details" data-confirm-details hidden></ul>
         <div class="ui-dialog-actions">
             <button type="button" class="btn btn-ghost" data-dialog-close>Cancelar</button>
-            <button type="submit" class="btn btn-primary" data-confirm-submit>Confirmar</button>
+            <button type="submit" class="btn btn-solid" data-confirm-submit>Confirmar</button>
         </div>
     </div>
 </dialog>
@@ -45,7 +45,7 @@
             <p id="success-dialog-message" class="ui-dialog-message" role="status" aria-live="polite"
                th:text="${panelOk}">Se guardó.</p>
             <div class="ui-dialog-actions">
-                <button type="button" class="btn btn-primary" data-dialog-close>Cerrar</button>
+                <button type="button" class="btn btn-solid" data-dialog-close>Cerrar</button>
             </div>
         </div>
     </dialog>
@@ -58,7 +58,7 @@
             <p id="error-dialog-message" class="ui-dialog-message" role="alert" aria-live="assertive"
                th:text="${panelError}">No se pudo completar.</p>
             <div class="ui-dialog-actions">
-                <button type="button" class="btn btn-primary" data-dialog-close>Cerrar</button>
+                <button type="button" class="btn btn-solid" data-dialog-close>Cerrar</button>
             </div>
         </div>
     </dialog>

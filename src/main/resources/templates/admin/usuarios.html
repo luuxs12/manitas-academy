@@ -42,8 +42,8 @@
             </form>
 
             <div class="panel-card admin-card admin-table-wrap">
-                <table class="admin-table">
-                    <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Plan</th><th>Estado</th><th>Alta</th><th>Acciones</th></tr></thead>
+                <table class="admin-table" aria-label="Usuarios">
+                    <thead><tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Rol</th><th scope="col">Plan</th><th scope="col">Estado</th><th scope="col">Alta</th><th scope="col">Acciones</th></tr></thead>
                     <tbody>
                     <tr th:each="usuario : ${page.content}">
                         <td th:title="${usuario.nombreCompleto()}"><strong th:text="${usuario.nombreCompleto()}">Nombre</strong></td>

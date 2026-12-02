@@ -105,18 +105,13 @@
     };
 
 
-    const ejeX = (grupo, etiquetas, config = CONFIG) => {
-        if (!grupo) return;
-        grupo.replaceChildren();
-        etiquetas.forEach((etiqueta, indice) => {
-            if (indice % 5 !== 0 && indice !== etiquetas.length - 1) return;
-            const textoEje = svg("text", {
-                x: f(xEn(indice, etiquetas.length, config)),
-                y: config === CONFIG_ACTIVIDAD ? 235 : 238
-            });
-            textoEje.textContent = etiqueta;
-            grupo.append(textoEje);
-        });
+    const avisoSimple = (titulo) => {
+        const normal = String(titulo || "").toLowerCase();
+        if (normal.includes("base de datos")) return "La base de datos no responde";
+        if (normal.includes("caída") || normal.includes("caida")) return "Algunas visitas fallaron";
+        if (normal.includes("latencia") || normal.includes("lento")) return "El sitio está lento";
+        if (normal.includes("pago")) return "Hubo pagos rechazados";
+        return "Aviso del servicio";
     };
 
     const spark = (clave, valores) => {

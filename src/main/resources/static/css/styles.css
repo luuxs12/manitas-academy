@@ -2679,28 +2679,6 @@ html[data-theme="dark"] .field select {
 
 .auth-link:hover { color: var(--ink); }
 
-.auth-accesibilidad {
-    display: grid;
-    gap: .45rem;
-    margin: .2rem 0;
-    padding: .9rem 1rem;
-    border: 1px solid var(--line, #d0d0d0);
-    border-radius: 12px;
-    background: var(--field, #f1f1ef);
-}
-
-.auth-accesibilidad legend {
-    padding: 0 .35rem;
-    font-size: .8rem;
-    font-weight: 700;
-}
-
-.auth-radio-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .45rem 1.2rem;
-}
-
 /* Selector de audiencia: dos opciones compactas, sin estado intermedio ni caja. */
 .audiencia-field {
     gap: .3rem;
@@ -7238,52 +7216,6 @@ html[data-theme="dark"] .admin-row-actions button { color: #ff9e9e; }
     .admin-subtitle { display: none; }
     .admin-kpi-value { font-size: 1.6rem; }
 }
-
-/* Checkout embebido y carga de archivos: misma hoja que el resto del panel. */
-.billing-checkout {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    display: grid;
-    place-items: center;
-    padding: 1.25rem;
-    background: rgb(0 0 0 / .62);
-}
-
-.billing-checkout[hidden] { display: none; }
-
-.billing-checkout-card {
-    width: min(100%, 520px);
-    max-height: calc(100vh - 2.5rem);
-    overflow: auto;
-    padding: 1.4rem;
-    border-radius: 18px;
-    background: var(--surface, #fff);
-    box-shadow: 0 24px 70px rgb(0 0 0 / .35);
-}
-
-.billing-checkout-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-}
-
-.billing-checkout-head h2 { margin: 0; font-size: 1.2rem; }
-
-.billing-checkout-close {
-    border: 0;
-    background: transparent;
-    font-size: 1.8rem;
-    line-height: 1;
-    cursor: pointer;
-    color: inherit;
-}
-
-.billing-checkout-note { color: var(--muted, #666); font-size: .9rem; }
-.billing-checkout-mount { min-height: 320px; }
-
-
 
 /* Reproductor y temario del panel de estudiante. */
 .panel-breadcrumb {

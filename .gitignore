@@ -65,4 +65,3 @@ uploads/
 node_modules/
 
 .vercel
-.env*

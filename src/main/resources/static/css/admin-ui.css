@@ -108,38 +108,6 @@
     outline-offset: 1px;
 }
 
-/* Inicio: indicadores compactos y parejos, con el verde solo en los iconos. */
-.admin-body .admin-kpis--home {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .6rem;
-    margin-bottom: 1rem;
-}
-.admin-body .admin-kpis--home .admin-kpi {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    grid-template-areas: "icon label" "icon value" "icon foot";
-    align-items: center;
-    column-gap: .6rem;
-    row-gap: .08rem;
-    padding: .65rem .75rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    box-shadow: none;
-}
-.admin-body .admin-kpis--home .admin-kpi-icon {
-    grid-area: icon;
-    width: 34px;
-    height: 34px;
-    margin: 0;
-    border-radius: 9px;
-    background: var(--accent);
-    color: var(--on-accent);
-}
-.admin-body .admin-kpis--home .admin-kpi-icon svg { width: 17px; height: 17px; }
-.admin-body .admin-kpis--home .admin-kpi-label { grid-area: label; font-size: .7rem; }
-.admin-body .admin-kpis--home .admin-kpi-value { grid-area: value; font-size: 1.4rem; }
-.admin-body .admin-kpis--home .admin-kpi-foot { grid-area: foot; gap: .3rem; font-size: .66rem; }
-
 /* Formularios: campos y etiquetas con medida, sin bloques excesivos. */
 .admin-body .admin-form { max-width: 760px; }
 .admin-body .admin-form-grid { gap: 1rem 1.1rem; }
@@ -207,7 +175,7 @@
     align-items: center;
     gap: .55rem;
     padding: .4rem .55rem;
-    border-radius: 8px;
+    border-radius: 12px;
     background: var(--field);
 }
 .admin-body .admin-config-dot {
@@ -288,15 +256,8 @@
 }
 .admin-body .admin-chart--income { max-width: 520px; }
 
-/* Inicio: columnas parejas y gráfico centrado en el alto disponible. */
-@media (max-width: 980px) {
-    .admin-body .admin-kpis--home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 900px) {
     .admin-body .admin-profile-grid { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-    .admin-body .admin-kpis--home { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 720px) {

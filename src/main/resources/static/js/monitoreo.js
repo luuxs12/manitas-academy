@@ -5,8 +5,6 @@
     const root = document.querySelector("[data-monitoreo]");
     if (!root) return;
 
-    const SVG = "http://www.w3.org/2000/svg";
-    const CONFIG_ACTIVIDAD = { izquierda: 40, derecha: 860, arriba: 40, abajo: 210 };
     const CONFIG_RECURSO = { izquierda: 8, derecha: 292, arriba: 12, abajo: 112 };
     const MUESTRAS_RECURSO = 60;
     const SELECTORES_RECURSO = {
@@ -26,6 +24,7 @@
     let busy = false;
     let ultimaCarga = 0;
     let instantanea = null;
+    const sparkCharts = {};
 
     const numero = (valor) => {
         const parsed = Number(valor);
@@ -33,26 +32,12 @@
     };
 
     const serie = (valor) => (Array.isArray(valor) ? valor.map(numero) : []);
+    const cssValor = (nombre, fallback) => getComputedStyle(document.documentElement).getPropertyValue(nombre).trim() || fallback;
 
     const texto = (selector, valor) => {
         const elemento = uno(selector);
         if (elemento) elemento.textContent = String(valor);
     };
-
-    const svg = (etiqueta, atributos) => {
-        const elemento = document.createElementNS(SVG, etiqueta);
-        for (const [clave, valor] of Object.entries(atributos)) {
-            elemento.setAttribute(clave, String(valor));
-        }
-        return elemento;
-    };
-
-    const titulo = (contenido) => {
-        const elemento = svg("title", {});
-        elemento.textContent = String(contenido);
-        return elemento;
-    };
-
 
     const estado = (valor) => {
         const badge = uno("[data-monitoreo-estado]");
@@ -64,9 +49,6 @@
         badge.textContent = normal;
         badge.className = "monitor-live-badge is-" + nivel;
     };
-
-    const alinear = (valores, total) => Array.from(
-            { length: total }, (_, indice) => numero(Array.isArray(valores) ? valores[indice] : 0));
 
     const xEn = (indice, total, config) => config.izquierda
             + indice * (config.derecha - config.izquierda) / Math.max(1, total - 1);
@@ -114,17 +96,48 @@
     };
 
     const spark = (clave, valores) => {
-        const linea = uno('[data-spark="' + clave + '"] [data-spark-line]');
-        if (!linea) return;
+        const contenedor = uno('[data-spark="' + clave + '"]');
+        if (!contenedor) return;
         const datos = serie(valores);
-        if (!datos.length) {
-            linea.setAttribute("points", "");
+        if (!datos.length) return;
+        const color = getComputedStyle(contenedor).getPropertyValue('--spark-color').trim()
+                || cssValor('--accent', '#ff6a00');
+
+        if (typeof ApexCharts !== 'undefined') {
+            if (!sparkCharts[clave]) {
+                contenedor.innerHTML = '';
+                sparkCharts[clave] = new ApexCharts(contenedor, {
+                    chart: {
+                        type: 'area',
+                        height: 44,
+                        sparkline: { enabled: true },
+                        animations: { enabled: false },
+                        fontFamily: 'inherit',
+                    },
+                    series: [{ data: datos }],
+                    stroke: { curve: 'smooth', width: 2, colors: [color] },
+                    fill: {
+                        type: 'gradient',
+                        gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.02, stops: [0, 95, 100] },
+                        colors: [color],
+                    },
+                    colors: [color],
+                    tooltip: { enabled: false },
+                });
+                sparkCharts[clave].render();
+                return;
+            }
+            sparkCharts[clave].updateOptions({ colors: [color], stroke: { curve: 'smooth', width: 2, colors: [color] }, fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.02, stops: [0, 95, 100] }, colors: [color] } }, false, false);
+            sparkCharts[clave].updateSeries([{ data: datos }], false);
             return;
         }
+
+        const linea = contenedor.querySelector('[data-spark-line]');
+        if (!linea) return;
         const tope = Math.max(1, ...datos);
-        linea.setAttribute("points", datos.map((valor, indice) =>
-                (indice * 160 / Math.max(1, datos.length - 1)).toFixed(1) + ","
-                + (40 - valor * 34 / tope).toFixed(1)).join(" "));
+        linea.setAttribute('points', datos.map((valor, indice) =>
+                (indice * 160 / Math.max(1, datos.length - 1)).toFixed(1) + ','
+                + (40 - valor * 34 / tope).toFixed(1)).join(' '));
     };
 
     const incidentes = (listaDatos) => {
@@ -172,85 +185,7 @@
         }
     };
 
-    const actividad = (datos) => {
-        const valores = [
-            ["altas", numero(datos && datos.altas)],
-            ["matriculas", numero(datos && datos.matriculas)],
-            ["lecciones", numero(datos && datos.lecciones)],
-            ["cuestionarios", numero(datos && datos.cuestionariosAprobados)],
-            ["certificados", numero(datos && datos.certificados)],
-            ["pagos", numero(datos && datos.pagos)],
-            ["pagos-fallidos", numero(datos && datos.pagosFallidos)]
-        ];
-        const tope = Math.max(1, ...valores.map((entrada) => entrada[1]));
-        for (const [clave, valor] of valores) {
-            const fila = root.querySelector('[data-funnel="' + clave + '"]');
-            if (!fila) continue;
-            const relleno = fila.querySelector(".monitor-funnel-track > span");
-            if (relleno) relleno.style.width = (valor * 100 / tope).toFixed(1) + "%";
-            const cantidad = fila.querySelector("strong");
-            if (cantidad) cantidad.textContent = String(valor);
-        }
-    };
 
-    const actividadDiaria = (dias) => {
-        const eje = uno("[data-eje-actividad]");
-        const maximo = uno("[data-eje-actividad-max]");
-        if (!Array.isArray(dias)) return;
-
-        const series = [
-            ["inscripciones", "Matrículas"],
-            ["pagos", "Pagos"],
-            ["certificados", "Certificados"]
-        ];
-        const tope = Math.max(1, ...dias.flatMap((dia) =>
-                series.map((serieDia) => numero(dia[serieDia[0]]))));
-        if (maximo) maximo.textContent = String(tope);
-
-        for (const [clave, nombre] of series) {
-            const valores = alinear(dias.map((dia) => dia[clave]), dias.length);
-            const puntos = coordsDe(valores, tope, CONFIG_ACTIVIDAD);
-            const area = uno('[data-area-actividad="' + clave + '"]');
-            const linea = uno('[data-curva-actividad="' + clave + '"]');
-            if (area) area.setAttribute("d", areaDe(puntos, CONFIG_ACTIVIDAD));
-            if (linea) linea.setAttribute("d", curva(puntos));
-        }
-
-        const puntos = uno("[data-puntos-actividad]");
-        if (puntos) {
-            puntos.replaceChildren();
-            dias.forEach((dia, indice) => {
-                series.forEach(([clave, nombre]) => {
-                    const valor = numero(dia[clave]);
-                    const punto = coordsDe([valor], tope, CONFIG_ACTIVIDAD)[0];
-                    const circulo = svg("circle", {
-                        cx: f(xEn(indice, dias.length, CONFIG_ACTIVIDAD)),
-                        cy: f(punto.y),
-                        r: 3.2,
-                        "class": "monitor-punto monitor-punto--actividad is-" + clave
-                    });
-                    circulo.append(titulo((dia.etiqueta || "") + " · " + nombre + ": " + valor));
-                    puntos.append(circulo);
-                });
-            });
-        }
-
-        if (eje) {
-            eje.replaceChildren();
-            dias.forEach((dia, indice) => {
-                const etiqueta = svg("text", {
-                    x: f(xEn(indice, dias.length, CONFIG_ACTIVIDAD)), y: 235
-                });
-                etiqueta.textContent = dia.etiqueta || "";
-                eje.append(etiqueta);
-            });
-        }
-        const grafico = uno("[data-grafico-actividad]");
-        if (grafico) {
-            grafico.setAttribute("aria-label", "Tendencia de matrículas, pagos y certificados durante los últimos "
-                    + dias.length + " días.");
-        }
-    };
 
 
     const porcentaje = (valor) => Math.round(numero(valor)) + "%";
@@ -326,28 +261,6 @@
     };
 
     const configurarGraficos = () => {
-        const graficoActividad = uno("[data-grafico-actividad]");
-        if (graficoActividad) {
-            graficoActividad.addEventListener("pointermove", (evento) => {
-                const dias = instantanea && Array.isArray(instantanea.actividadDiaria)
-                        ? instantanea.actividadDiaria : [];
-                const indice = indicePuntero(evento, graficoActividad, 900, CONFIG_ACTIVIDAD, dias.length);
-                if (indice < 0) return;
-                crosshair("[data-crosshair-actividad]", indice, dias.length, CONFIG_ACTIVIDAD);
-                const dia = dias[indice] || {};
-                mostrarTooltip(evento, [
-                    dia.etiqueta || "",
-                    "Matrículas " + numero(dia.inscripciones),
-                    "Pagos " + numero(dia.pagos),
-                    "Certificados " + numero(dia.certificados)
-                ]);
-            });
-            graficoActividad.addEventListener("pointerleave", () => {
-                ocultarCrosshair("[data-crosshair-actividad]");
-                ocultarTooltip();
-            });
-        }
-
         for (const [clave, selectores] of Object.entries(SELECTORES_RECURSO)) {
             const grafico = uno(selectores.grafico);
             if (!grafico) continue;
@@ -386,34 +299,12 @@
 
         texto("[data-monitoreo-disponibilidad]", numero(datos.disponibilidad) + "%");
         texto("[data-monitoreo-disponibilidad-chip]", numero(datos.peticiones) === 0 ? "sin tráfico" : "30 min");
-        texto("[data-monitoreo-disponibilidad-foot]", numero(datos.erroresServidor) + " respuestas 5xx");
-        texto("[data-monitoreo-ultimo-minuto]", numero(datos.peticionesUltimoMinuto));
-        texto("[data-monitoreo-peticiones]", numero(datos.peticiones));
-        texto("[data-monitoreo-errores]", numero(datos.erroresServidor));
         texto("[data-monitoreo-errores-count]", numero(datos.erroresServidor));
-        texto("[data-monitoreo-tasa-errores]", numero(datos.tasaErrores) + "% del tráfico");
-        texto("[data-monitoreo-exitosas]", numero(datos.exitosas));
-        texto("[data-monitoreo-redirecciones]", numero(datos.redirecciones));
-        texto("[data-monitoreo-errores-cliente]", numero(datos.erroresCliente));
         texto("[data-monitoreo-p95]", numero(datos.latenciaP95) + " ms");
-        texto("[data-monitoreo-latencia-total]", numero(datos.latenciaP95) + " ms");
-        texto("[data-monitoreo-latencia-nota]", numero(datos.latenciaP95) + " ms p95");
-        texto("[data-monitoreo-activos]", numero(datos.actividad && datos.actividad.activos));
-        texto("[data-monitoreo-certificados]", numero(datos.actividad && datos.actividad.certificados));
-        texto("[data-monitoreo-pagos]", numero(datos.actividad && datos.actividad.pagos));
         texto("[data-monitoreo-en-linea]", numero(datos.actividad && datos.actividad.usuariosEnLinea));
-
-        const tendencia = numero(datos.tendenciaPeticiones);
-        texto("[data-monitoreo-tendencia]", (tendencia > 0 ? "+" : "") + tendencia + "%");
-        const chipTendencia = uno("[data-monitoreo-tendencia]");
-        if (chipTendencia) {
-            chipTendencia.className = "monitor-kpi-chip is-"
-                    + (tendencia > 0 ? "up" : tendencia < 0 ? "down" : "flat");
-        }
 
         const peticiones = serie(datos.seriePeticiones);
         const fallos = serie(datos.serieErroresServidor);
-        spark("peticiones", peticiones);
         spark("errores", fallos);
         spark("latencia", serie(datos.serieLatencia));
         spark("disponibilidad", peticiones.map((cantidad, indice) => cantidad === 0
@@ -422,8 +313,6 @@
         recursos(datos);
         incidentes(datos.incidentes);
         servicios(datos.servicios);
-        actividad(datos.actividad);
-        actividadDiaria(datos.actividadDiaria);
 
         ultimaCarga = Date.now();
         document.dispatchEvent(new CustomEvent("monitoreo:actualizado", { detail: datos }));

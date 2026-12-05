@@ -3,103 +3,178 @@
 
 <head th:replace="~{admin/fragments/admin-head :: adminHead('Panel Administrativo')}"></head>
 
-<body class="panel-body admin-body">
+<body class="panel-body admin-body admin-home">
 <a class="skip-link" href="#panel-main">Saltar al contenido</a>
 
 <div class="panel admin">
     <aside th:replace="~{admin/fragments/admin-nav :: sidebar('inicio')}"></aside>
 
     <div class="panel-shell">
-        <header th:replace="~{admin/fragments/admin-nav :: topbar('Panel Administrativo', 'Panel Mundo Manitas', '')}"></header>
+        <header th:replace="~{admin/fragments/admin-nav :: topbar('Panel Administrativo', 'Gestiona y haz crecer Mundo Manitas', '')}"></header>
 
-        <main id="panel-main" class="panel-main admin-main"
+        <main id="panel-main" class="panel-main admin-main admin-home-main"
               th:attr="data-admin-since=${adminDesde}">
 
-            <section class="admin-hero" aria-labelledby="admin-hero-title">
-                <div class="admin-hero-copy">
-                    <h1 id="admin-hero-title">Tu panel</h1>
-                    <p>Cuentas, cursos y contenido en un lugar.</p>
-                    <a class="btn btn-admin" th:href="@{/admin/usuarios}">Gestionar usuarios <span aria-hidden="true">→</span></a>
+            <section class="admin-welcome" aria-labelledby="admin-welcome-title">
+                <div class="admin-welcome-copy">
+                    <p class="admin-welcome-kicker">Bienvenido de nuevo</p>
+                    <h1 id="admin-welcome-title">Hola, <span th:text="${usuarioActual != null ? usuarioActual.nombreCompleto() : 'Administrador'}">Administrador</span> <span aria-hidden="true">👋</span></h1>
+                    <p>Gestiona la plataforma y brinda una mejor experiencia de aprendizaje.</p>
                 </div>
-                <img class="admin-hero-media" th:src="@{/img/nosotros/clase-lsp.jpg}"
-                     alt="Personas aprendiendo lengua de señas en una clase de Mundo Manitas"
-                     width="1400" height="1050" loading="lazy">
+                <div class="admin-welcome-photo">
+                    <img src="/assets/img/admin-banner.png"
+                         alt="Persona haciendo una seña en Lengua de Señas Peruana"
+                         width="1390" height="1100" loading="eager" decoding="async">
+                </div>
             </section>
 
-            <ul class="admin-kpis admin-kpis--home" aria-label="Indicadores generales">
-                <li class="admin-kpi" th:each="kpi : ${kpis}">
-                    <span class="admin-kpi-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false">
-                            <path th:attr="d=${kpi.iconPath()}"></path>
-                        </svg>
+            <ul class="admin-home-kpis" aria-label="Indicadores generales">
+                <li class="admin-home-kpi" th:each="kpi, iter : ${kpis}" th:classappend="${' admin-home-kpi--' + iter.index}">
+                    <span class="admin-home-kpi-icon" aria-hidden="true">
+                        <i class="ico ph" th:classappend="${iter.index == 0 ? 'ph-users' : (iter.index == 1 ? 'ph-book-open' : (iter.index == 2 ? 'ph-play-circle' : 'ph-seal-check'))}"></i>
                     </span>
-                    <span class="admin-kpi-label" th:text="${kpi.label()}">Usuarios registrados</span>
-                    <strong class="admin-kpi-value" th:text="${kpi.value()}">0</strong>
-                    <span class="admin-kpi-foot">
-                        <span class="admin-trend" th:text="${kpi.trend()}">0%</span>
-                        <span th:text="${kpi.detail()}">Detalle</span>
+                    <div class="admin-home-kpi-copy">
+                        <strong th:text="${kpi.value()}">0</strong>
+                        <span th:text="${kpi.label()}">Indicador</span>
+                    </div>
+                    <span class="admin-kpi-trend"
+                          th:classappend="${kpi.trend() == 'nuevo' ? ' is-new' : (kpi.trend() == '0%' ? ' is-flat' : (#strings.startsWith(kpi.trend(), '-') ? ' is-down' : ' is-up'))}"
+                          th:attr="aria-label=${kpi.trend() == 'nuevo' ? 'Nuevo en el período' : (kpi.trend() == '0%' ? 'Sin cambios' : (#strings.startsWith(kpi.trend(), '-') ? 'Bajó ' + kpi.trend() : 'Subió ' + kpi.trend()))}">
+                        <span class="admin-kpi-trend-arrow" aria-hidden="true"
+                              th:text="${kpi.trend() == 'nuevo' ? '↑' : (kpi.trend() == '0%' ? '–' : (#strings.startsWith(kpi.trend(), '-') ? '↓' : '↑'))}">↑</span>
+                        <span th:text="${kpi.trend() == 'nuevo' ? 'Nuevo' : kpi.trend()}">+0%</span>
                     </span>
                 </li>
             </ul>
 
-            <div class="admin-dashboard-grid">
-                <section class="panel-card admin-card" aria-labelledby="admin-popular">
+            <div class="admin-home-grid">
+                <section class="panel-card admin-card admin-activity-card" aria-labelledby="admin-activity-title">
                     <div class="panel-section-head">
-                        <h2 id="admin-popular">Cursos Más Populares</h2>
-                        <span class="panel-rule" aria-hidden="true"></span>
-                        <a th:href="@{/admin/cursos}">Ver todos</a>
+                        <div class="admin-section-title">
+                            <span class="admin-section-icon" aria-hidden="true"><i class="ph ph-chart-line-up"></i></span>
+                            <h2 id="admin-activity-title">Actividad general</h2>
+                        </div>
+                        <span class="admin-period-pill">Últimos 30 días</span>
                     </div>
-                    <ul class="admin-popular" th:if="${!#lists.isEmpty(popular)}">
+                    <div class="admin-activity-legend">
+                        <span><i class="admin-dot admin-dot--users" aria-hidden="true"></i>Usuarios <strong th:text="${actividad.usersTotal()}">0</strong></span>
+                        <span><i class="admin-dot admin-dot--courses" aria-hidden="true"></i>Cursos <strong th:text="${actividad.coursesTotal()}">0</strong></span>
+                    </div>
+                    <div class="admin-activity-chart" data-home-activity role="img"
+                         th:attr="aria-label=${'Actividad entre el ' + #temporals.format(actividad.from(), 'dd/MM/yyyy') + ' y el ' + #temporals.format(actividad.to(), 'dd/MM/yyyy')},
+                                  data-from=${actividad.from()},
+                                  data-days=${actividad.days()},
+                                  data-users=${#strings.listJoin(actividad.usersPoints(), ' ')},
+                                  data-courses=${#strings.listJoin(actividad.coursesPoints(), ' ')},
+                                  data-max=${actividad.max()}"></div>
+                </section>
+
+                <section class="panel-card admin-card admin-popular-card" aria-labelledby="admin-popular">
+                    <div class="panel-section-head">
+                        <div class="admin-section-title">
+                            <span class="admin-section-icon admin-section-icon--dark" aria-hidden="true"><i class="ph ph-fire"></i></span>
+                            <h2 id="admin-popular">Cursos más populares</h2>
+                        </div>
+                        <a class="admin-section-link" th:href="@{/admin/cursos}">Ver todos</a>
+                    </div>
+                    <ul class="admin-popular admin-popular--home" th:if="${!#lists.isEmpty(popular)}">
                         <li class="admin-popular-item" th:each="curso, iter : ${popular}">
-                            <img th:src="${!#strings.isEmpty(curso.imagen()) ? curso.imagen() : '/img/course-placeholder.svg'}" alt="" width="960" height="600" loading="lazy">
+                            <span class="admin-popular-rank" th:text="${iter.count}">1</span>
+                            <img th:if="${!#strings.isEmpty(curso.imagen())}" th:src="${curso.imagen()}" alt="" width="960" height="600" loading="lazy">
+                            <span th:if="${#strings.isEmpty(curso.imagen())}" class="admin-popular-book" aria-hidden="true"><i class="ph ph-book-open"></i></span>
                             <div class="admin-popular-body">
                                 <strong th:text="${curso.titulo()}">Curso</strong>
-                                <span th:text="${curso.inscripto() + ' inscriptos'}">0 inscriptos</span>
-                                <div class="panel-progress panel-progress--sm" role="img"
-                                     th:attr="aria-label=${'Avance ' + curso.percent() + '%'}">
+                                <span th:text="${curso.inscripto() == 1 ? '1 inscrito' : curso.inscripto() + ' inscritos'}">0 inscritos</span>
+                                <div class="admin-mini-progress" role="img" th:attr="aria-label=${'Finalización ' + curso.percent() + '%'}">
                                     <span th:style="${'width:' + curso.percent() + '%'}"></span>
                                 </div>
                             </div>
-                            <b th:text="${curso.percent() + '%'}">0%</b>
+                            <b th:text="${curso.percent() + '%'}"
+                               th:title="${'Finalización del curso: ' + curso.percent() + '%'}"
+                               th:attr="aria-label=${'Finalización ' + curso.percent() + '%'}">0%</b>
                         </li>
                     </ul>
-                    <p class="admin-empty" th:if="${#lists.isEmpty(popular)}">
-                        Sin inscripciones.
-                    </p>
+                    <p class="admin-empty" th:if="${#lists.isEmpty(popular)}">Sin inscripciones.</p>
                 </section>
 
-                <section class="panel-card admin-card" aria-labelledby="admin-recent">
+                <section class="panel-card admin-card admin-recent-card" aria-labelledby="admin-recent">
                     <div class="panel-section-head">
-                        <h2 id="admin-recent">Usuarios Recientes</h2>
-                        <span class="panel-rule" aria-hidden="true"></span>
-                        <a th:href="@{/admin/usuarios}">Ver todos</a>
+                        <div class="admin-section-title">
+                            <span class="admin-section-icon" aria-hidden="true"><i class="ph ph-users-three"></i></span>
+                            <h2 id="admin-recent">Usuarios recientes</h2>
+                        </div>
+                        <a class="admin-section-link" th:href="@{/admin/usuarios}">Ver todos <span aria-hidden="true">→</span></a>
                     </div>
-                    <ul class="admin-recent" th:if="${!#lists.isEmpty(recienteUsers)}">
+                    <ul class="admin-recent admin-recent--home" th:if="${!#lists.isEmpty(recienteUsers)}">
                         <li th:each="usuario : ${recienteUsers}">
                             <span class="panel-avatar" aria-hidden="true" th:text="${usuario.initials()}">LF</span>
                             <span class="admin-recent-name">
                                 <strong th:text="${usuario.nombreCompleto()}">Nombre</strong>
-                                <small th:text="${usuario.email()}">correo</small>
+                                <small th:text="${usuario.rol() == 'ADMIN' ? 'Admin' : 'Estudiante'}">Rol</small>
                             </span>
                             <span class="admin-recent-meta">
-                                <small th:text="${usuario.rol() == 'ADMIN' ? 'Admin' : 'Estudiante'}">Rol</small>
                                 <small th:text="${usuario.when()}">hace 1 día</small>
                             </span>
                         </li>
                     </ul>
                     <p class="admin-empty" th:if="${#lists.isEmpty(recienteUsers)}">No hay cuentas registradas.</p>
                 </section>
-            </div>
 
-            <aside class="admin-banner" aria-label="Educación sin barreras">
-                <img th:src="@{/img/brand/logo-oscuro.png}" alt="Mundo Manitas" width="2979" height="1001" loading="lazy">
-                <p>Educación sin barreras</p>
-            </aside>
+                <section class="panel-card admin-card admin-quick-card" aria-labelledby="admin-quick-title">
+                    <div class="panel-section-head">
+                        <div class="admin-section-title">
+                            <span class="admin-section-icon" aria-hidden="true"><i class="ph ph-lightning"></i></span>
+                            <h2 id="admin-quick-title">Gestión rápida</h2>
+                        </div>
+                    </div>
+                    <nav class="admin-quick-nav admin-quick-nav--home" aria-label="Accesos rápidos">
+                        <a class="admin-quick" th:href="@{/admin/cursos/nuevo}">
+                            <span class="admin-quick-icon" aria-hidden="true"><i class="ico ph ph-book-open"></i></span>
+                            <span class="admin-quick-copy"><strong>Crear curso</strong><small>Nuevo contenido</small></span>
+                        </a>
+                        <a class="admin-quick" th:href="@{/admin/usuarios}">
+                            <span class="admin-quick-icon" aria-hidden="true"><i class="ico ph ph-user-plus"></i></span>
+                            <span class="admin-quick-copy"><strong>Agregar usuario</strong><small>Cuentas y roles</small></span>
+                        </a>
+                        <a class="admin-quick" th:href="@{/admin/reportes}">
+                            <span class="admin-quick-icon" aria-hidden="true"><i class="ico ph ph-chart-bar"></i></span>
+                            <span class="admin-quick-copy"><strong>Ver reportes</strong><small>Métricas y exportes</small></span>
+                        </a>
+                        <a class="admin-quick" th:href="@{/admin/certificados}">
+                            <span class="admin-quick-icon" aria-hidden="true"><i class="ico ph ph-medal"></i></span>
+                            <span class="admin-quick-copy"><strong>Certificados</strong><small>Emitidos y vigentes</small></span>
+                        </a>
+                    </nav>
+                </section>
+
+                <section class="panel-card admin-card admin-system-card" aria-labelledby="admin-system-title">
+                    <div class="panel-section-head">
+                        <div class="admin-section-title">
+                            <span class="admin-section-icon admin-section-icon--dark" aria-hidden="true"><i class="ph ph-hard-drives"></i></span>
+                            <h2 id="admin-system-title">Estado del sistema</h2>
+                        </div>
+                        <span class="admin-status-pill"><i class="ph ph-check-circle" aria-hidden="true"></i> En línea</span>
+                    </div>
+                    <ul class="admin-system-list">
+                        <li th:each="check : ${sistema}">
+                            <i class="ph ph-check-circle" th:classappend="${check.ok() ? 'is-ok' : 'is-bad'}" aria-hidden="true"></i>
+                            <span><strong th:text="${check.name()}">Servicio</strong> — <span th:text="${check.detail()}">Funcionando</span></span>
+                        </li>
+                    </ul>
+                </section>
+
+                <aside class="admin-home-banner" aria-label="Educación sin barreras">
+                    <img class="banner-logo banner-logo--light" th:src="@{/img/brand/logo-claro.png}" alt="Mundo Manitas" width="2979" height="1001" loading="lazy">
+                    <img class="banner-logo banner-logo--dark" th:src="@{/img/brand/logo-oscuro.png}" alt="Mundo Manitas" width="2979" height="1001" loading="lazy">
+                    <p>Educación sin barreras</p>
+                </aside>
+            </div>
         </main>
     </div>
 </div>
 
 <script defer th:src="@{/js/panel.js}"></script>
 <script defer th:src="@{/js/admin.js}"></script>
+<script defer th:src="@{/js/admin-home.js}"></script>
 </body>
 </html>

@@ -10,61 +10,83 @@
     <div class="panel-shell">
         <header th:replace="~{admin/fragments/admin-nav :: topbar('Reportes', 'Resumen del período', '')}"></header>
         <main id="panel-main" class="panel-main admin-main">
-            <div class="admin-page-head">
-                <div><h1>Reportes</h1><p>Cursos, matrículas e ingresos del período.</p></div>
-                <div class="admin-actions">
-                    <form class="admin-filters" method="get" th:action="@{/admin/reportes}">
-                        <label class="sr-only" for="report-days">Período</label>
+            <div class="admin-page-head admin-page-head--reports">
+                <div>
+                    <p class="admin-kicker"><i class="ph ph-chart-line-up" aria-hidden="true"></i> Análisis</p>
+                    <h1>Reportes</h1>
+                    <p>Seguimiento de matrículas, finalizaciones e ingresos para tomar decisiones con datos claros.</p>
+                </div>
+                <div class="admin-actions admin-actions--reports">
+                    <form class="admin-filters admin-filters--report" method="get" th:action="@{/admin/reportes}">
+                        <label class="admin-filter-label" for="report-days"><i class="ph ph-calendar-blank" aria-hidden="true"></i> Período</label>
                         <select id="report-days" name="dias" onchange="this.form.submit()">
                             <option value="7" th:selected="${selectedDays == 7}">Últimos 7 días</option>
                             <option value="30" th:selected="${selectedDays == 30}">Últimos 30 días</option>
                             <option value="90" th:selected="${selectedDays == 90}">Últimos 90 días</option>
                         </select>
                     </form>
-                    <details class="admin-export"><summary>Exportar</summary><div class="panel-menu-pop">
-                        <a th:href="@{/admin/exportar/reportes(formato='csv')}">CSV</a>
-                        <a th:href="@{/admin/exportar/reportes(formato='xlsx')}">Excel (XLSX)</a>
-                        <a th:href="@{/admin/exportar/reportes(formato='pdf')}">PDF</a>
+                    <details class="admin-export"><summary><i class="ph ph-export" aria-hidden="true"></i> Exportar</summary><div class="panel-menu-pop">
+                        <a th:href="@{/admin/exportar/reportes(formato='csv')}"><i class="ph ph-file-csv" aria-hidden="true"></i> CSV</a>
+                        <a th:href="@{/admin/exportar/reportes(formato='xlsx')}"><i class="ph ph-file-xls" aria-hidden="true"></i> Excel (XLSX)</a>
+                        <a th:href="@{/admin/exportar/reportes(formato='pdf')}"><i class="ph ph-file-pdf" aria-hidden="true"></i> PDF</a>
                     </div></details>
                 </div>
             </div>
 
             <ul class="admin-kpis admin-kpis--report">
                 <li class="admin-kpi">
-                    <span class="admin-kpi-icon" aria-hidden="true"><i class="ico" data-lucide="users"></i></span>
-                    <span class="admin-kpi-label">Matrículas</span>
-                    <strong class="admin-kpi-value" th:text="${reporte.enrollments()}">0</strong>
-                    <span class="admin-kpi-foot">En el período elegido</span>
+                    <div class="admin-kpi-main">
+                        <span class="admin-kpi-icon" aria-hidden="true"><i class="ico ph ph-users" ></i></span>
+                        <span class="admin-kpi-label">Matrículas</span>
+                        <strong class="admin-kpi-value" th:text="${reporte.enrollments()}">0</strong>
+                        <span class="admin-kpi-foot">En el período elegido</span>
+                    </div>
+                    <div class="admin-kpi-chart" aria-hidden="true" data-kpi-chart="radial" data-kpi-percent="100" data-kpi-color="var(--accent)"></div>
                 </li>
                 <li class="admin-kpi">
-                    <span class="admin-kpi-icon" aria-hidden="true"><i class="ico" data-lucide="badge-check"></i></span>
-                    <span class="admin-kpi-label">Finalizaciones</span>
-                    <strong class="admin-kpi-value" th:text="${reporte.finalizado()}">0</strong>
-                    <span class="admin-kpi-foot">Cursos completados</span>
+                    <div class="admin-kpi-main">
+                        <span class="admin-kpi-icon" aria-hidden="true"><i class="ico ph ph-seal-check" ></i></span>
+                        <span class="admin-kpi-label">Finalizaciones</span>
+                        <strong class="admin-kpi-value" th:text="${reporte.finalizado()}">0</strong>
+                        <span class="admin-kpi-foot">Cursos completados</span>
+                    </div>
+                    <div class="admin-kpi-chart" aria-hidden="true" data-kpi-chart="radial" th:attr="data-kpi-percent=${reporte.completionPercent()}" data-kpi-color="var(--accent)"></div>
                 </li>
                 <li class="admin-kpi">
-                    <span class="admin-kpi-icon" aria-hidden="true"><i class="ico" data-lucide="percent"></i></span>
-                    <span class="admin-kpi-label">Tasa de finalización</span>
-                    <strong class="admin-kpi-value" th:text="${reporte.completionPercent() + '%'}">0%</strong>
-                    <span class="admin-kpi-foot">Sobre matrículas</span>
+                    <div class="admin-kpi-main">
+                        <span class="admin-kpi-icon" aria-hidden="true"><i class="ico ph ph-percent" ></i></span>
+                        <span class="admin-kpi-label">Tasa de finalización</span>
+                        <strong class="admin-kpi-value" th:text="${reporte.completionPercent() + '%'}">0%</strong>
+                        <span class="admin-kpi-foot">Sobre matrículas</span>
+                    </div>
+                    <div class="admin-kpi-chart" aria-hidden="true" data-kpi-chart="radial" th:attr="data-kpi-percent=${reporte.completionPercent()}" data-kpi-color="#00c2a8"></div>
                 </li>
                 <li class="admin-kpi">
-                    <span class="admin-kpi-icon" aria-hidden="true"><i class="ico" data-lucide="wallet"></i></span>
-                    <span class="admin-kpi-label">Ingresos cobrados</span>
-                    <strong class="admin-kpi-value" th:text="${'S/ ' + reporte.revenueCents() / 100}">S/ 0</strong>
-                    <span class="admin-kpi-foot">Pagos confirmados</span>
+                    <div class="admin-kpi-main">
+                        <span class="admin-kpi-icon" aria-hidden="true"><i class="ico ph ph-wallet" ></i></span>
+                        <span class="admin-kpi-label">Ingresos cobrados</span>
+                        <strong class="admin-kpi-value" th:text="${'S/ ' + reporte.revenueCents() / 100}">S/ 0</strong>
+                        <span class="admin-kpi-foot">Pagos confirmados</span>
+                    </div>
+                    <div class="admin-kpi-chart" aria-hidden="true" data-kpi-chart="radial" data-kpi-percent="100" data-kpi-color="#ffb020"></div>
                 </li>
                 <li class="admin-kpi">
-                    <span class="admin-kpi-icon" aria-hidden="true"><i class="ico" data-lucide="activity"></i></span>
-                    <span class="admin-kpi-label">Usuarios activos</span>
-                    <strong class="admin-kpi-value" th:text="${reporte.activoUsers()}">0</strong>
-                    <span class="admin-kpi-foot">Últimos 30 días</span>
+                    <div class="admin-kpi-main">
+                        <span class="admin-kpi-icon" aria-hidden="true"><i class="ico ph ph-pulse" ></i></span>
+                        <span class="admin-kpi-label">Usuarios activos</span>
+                        <strong class="admin-kpi-value" th:text="${reporte.activoUsers()}">0</strong>
+                        <span class="admin-kpi-foot">Últimos 30 días</span>
+                    </div>
+                    <div class="admin-kpi-chart" aria-hidden="true" data-kpi-chart="radial" th:attr="data-kpi-percent=${reporte.retentionPercent()}" data-kpi-color="#7c6cff"></div>
                 </li>
                 <li class="admin-kpi">
-                    <span class="admin-kpi-icon" aria-hidden="true"><i class="ico" data-lucide="repeat"></i></span>
-                    <span class="admin-kpi-label">Retención</span>
-                    <strong class="admin-kpi-value" th:text="${reporte.retentionPercent() + '%'}">0%</strong>
-                    <span class="admin-kpi-foot">Que vuelven</span>
+                    <div class="admin-kpi-main">
+                        <span class="admin-kpi-icon" aria-hidden="true"><i class="ico ph ph-arrows-clockwise" ></i></span>
+                        <span class="admin-kpi-label">Retención</span>
+                        <strong class="admin-kpi-value" th:text="${reporte.retentionPercent() + '%'}">0%</strong>
+                        <span class="admin-kpi-foot">Que vuelven</span>
+                    </div>
+                    <div class="admin-kpi-chart" aria-hidden="true" data-kpi-chart="radial" th:attr="data-kpi-percent=${reporte.retentionPercent()}" data-kpi-color="#7c6cff"></div>
                 </li>
             </ul>
 
@@ -91,15 +113,24 @@
             </section>
 
             <div class="admin-report-extra">
-                <section class="panel-card admin-card" aria-labelledby="admin-report-rates">
-                    <div class="panel-section-head"><h2 id="admin-report-rates">Finalización y retención</h2><span class="panel-rule" aria-hidden="true"></span></div>
+                <section class="panel-card admin-card admin-report-card" aria-labelledby="admin-report-rates">
+                    <div class="panel-section-head">
+                        <div class="admin-report-card__title">
+                            <span class="admin-report-card__icon" aria-hidden="true"><i class="ph ph-chart-bar"></i></span>
+                            <div>
+                                <h2 id="admin-report-rates">Finalización y retención</h2>
+                                <p class="admin-muted">Cómo avanzan las matrículas y la actividad de las cuentas.</p>
+                            </div>
+                        </div>
+                        <span class="panel-rule" aria-hidden="true"></span>
+                    </div>
                     <div class="admin-bars">
                         <div class="admin-bar-row">
                             <div class="admin-bar-head"><span>Cursos finalizados</span><strong th:text="${reporte.completionPercent() + '%'}">0%</strong></div>
                             <div class="admin-bar" role="img" th:attr="aria-label=${'Finalización ' + reporte.completionPercent() + '%'}">
                                 <span th:style="${'width:' + reporte.completionPercent() + '%'}"></span>
                             </div>
-                            <small th:text="${reporte.finalizado() + ' de ' + reporte.enrollments() + ' matrículas'}">0 de 0</small>
+                            <small th:text="${reporte.finalizado() + ' de ' + reporte.enrollments() + ' matrículas completadas'}">0 de 0</small>
                         </div>
                         <div class="admin-bar-row">
                             <div class="admin-bar-head"><span>Retención de cuentas</span><strong th:text="${reporte.retentionPercent() + '%'}">0%</strong></div>
@@ -111,13 +142,26 @@
                     </div>
                 </section>
 
-                <section class="panel-card admin-card" aria-labelledby="admin-report-income">
-                    <div class="panel-section-head"><h2 id="admin-report-income">Ingresos cobrados</h2><span class="panel-rule" aria-hidden="true"></span></div>
-                    <p class="admin-income-total" th:text="${'S/ ' + ingresos.totalCents() / 100}">S/ 0</p>
-                    <p class="admin-muted">Pagos confirmados entre el
-                        <span th:text="${#temporals.format(ingresos.from(), 'dd/MM/yyyy')}">01/01/2026</span> y el
-                        <span th:text="${#temporals.format(ingresos.to(), 'dd/MM/yyyy')}">01/01/2026</span>.
-                    </p>
+                <section class="panel-card admin-card admin-report-card" aria-labelledby="admin-report-income">
+                    <div class="panel-section-head">
+                        <div class="admin-report-card__title">
+                            <span class="admin-report-card__icon admin-report-card__icon--income" aria-hidden="true"><i class="ph ph-currency-circle-dollar"></i></span>
+                            <div>
+                                <h2 id="admin-report-income">Ingresos cobrados</h2>
+                                <p class="admin-muted">Pagos confirmados en el período seleccionado.</p>
+                            </div>
+                        </div>
+                        <span class="panel-rule" aria-hidden="true"></span>
+                    </div>
+                    <div class="admin-income-head">
+                        <p class="admin-income-total" th:text="${'S/ ' + ingresos.totalCents() / 100}">S/ 0</p>
+                        <p class="admin-income-range">
+                            <i class="ph ph-calendar-dots" aria-hidden="true"></i>
+                            <span th:text="${#temporals.format(ingresos.from(), 'dd/MM/yyyy')}">01/01/2026</span>
+                            <span aria-hidden="true">—</span>
+                            <span th:text="${#temporals.format(ingresos.to(), 'dd/MM/yyyy')}">01/01/2026</span>
+                        </p>
+                    </div>
                     <svg class="admin-chart admin-chart--income" viewBox="0 0 900 250" role="img"
                          th:attr="aria-label=${'Ingresos diarios entre el ' + #temporals.format(ingresos.from(), 'dd/MM/yyyy') + ' y el ' + #temporals.format(ingresos.to(), 'dd/MM/yyyy')}">
                         <g class="admin-chart-grid" aria-hidden="true">

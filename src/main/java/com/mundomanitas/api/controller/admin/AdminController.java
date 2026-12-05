@@ -30,8 +30,10 @@ public class AdminController extends AdminBaseController {
     public String dashboard(Model model) {
         common(model, "inicio", "Panel Administrativo");
         model.addAttribute("kpis", dashboard.kpis());
+        model.addAttribute("actividad", dashboard.actividad(30));
         model.addAttribute("popular", dashboard.popular());
         model.addAttribute("recienteUsers", dashboard.recienteUsers());
+        model.addAttribute("sistema", dashboard.sistema());
         return "admin/dashboard";
     }
 

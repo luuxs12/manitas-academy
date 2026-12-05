@@ -15,12 +15,12 @@
         <main id="panel-main" class="panel-main admin-main admin-monitor" data-monitoreo
               th:attr="data-admin-since=${adminDesde}">
 
-            <div class="monitor-console">
-                <header class="monitor-console-head">
-                    <div class="monitor-console-title">
-                        <span class="monitor-eyebrow">Mundo Manitas</span>
-                        <h1>Monitoreo</h1>
-                        <p>Todo lo importante de la plataforma, explicado de forma simple.</p>
+            <div class="monitor-console monitor-bento">
+                <header class="monitor-hero bento-hero">
+                    <div class="monitor-hero-copy">
+                        <span class="monitor-eyebrow">Centro de monitoreo</span>
+                        <h1>Salud del sistema</h1>
+                        <p>Rendimiento, disponibilidad y servicios en tiempo real.</p>
                     </div>
                     <div class="monitor-live" role="status" aria-live="polite">
                         <div class="monitor-live-row">
@@ -30,114 +30,79 @@
                                     th:text="${monitor.servidor()}">-</strong>
                         </div>
                         <div class="monitor-live-meta">
-                            <span>Última actualización <time data-monitoreo-actualizado
-                                                            th:text="${monitor.servidor()}">-</time></span>
+                            <span>Actualizado <time data-monitoreo-actualizado th:text="${monitor.servidor()}">-</time></span>
                             <span data-monitoreo-sonda>Se actualiza solo</span>
                         </div>
                         <div class="monitor-live-actions">
-                            <button type="button" class="monitor-button" data-monitoreo-refrescar>
-                                Actualizar ahora
-                            </button>
+                            <button type="button" class="monitor-button" data-monitoreo-refrescar>Actualizar ahora</button>
                         </div>
                     </div>
                 </header>
 
-                <section class="monitor-kpis" aria-label="Resumen de la plataforma">
-                    <article class="monitor-kpi monitor-kpi--online">
+                <section class="monitor-bento-grid" aria-label="Monitoreo del sistema">
+                    <article class="monitor-kpi monitor-kpi--ok bento-availability" data-kpi="disponibilidad">
                         <div class="monitor-kpi-top">
-                            <span class="monitor-kpi-label">En línea ahora</span>
+                            <span class="monitor-kpi-label">Disponibilidad</span>
+                            <span class="monitor-kpi-chip" data-monitoreo-disponibilidad-chip
+                                  th:text="${monitor.peticiones() == 0 ? 'sin visitas' : '30 min'}">30 min</span>
+                        </div>
+                        <strong class="monitor-kpi-value" data-monitoreo-disponibilidad
+                                th:text="${monitor.disponibilidad() + '%'}">-</strong>
+                        <div class="monitor-spark" data-spark="disponibilidad" style="--spark-color: var(--accent);" aria-hidden="true"></div>
+                        <span class="monitor-kpi-foot">Respuestas exitosas</span>
+                    </article>
+
+                    <article class="monitor-kpi monitor-kpi--danger bento-errors">
+                        <div class="monitor-kpi-top">
+                            <span class="monitor-kpi-label">Errores 5xx</span>
+                            <span class="monitor-kpi-chip">30 min</span>
+                        </div>
+                        <strong class="monitor-kpi-value" data-monitoreo-errores-count
+                                th:text="${monitor.erroresServidor()}">-</strong>
+                        <div class="monitor-spark" data-spark="errores" style="--spark-color: var(--danger);" aria-hidden="true"></div>
+                        <span class="monitor-kpi-foot">Fallos del servidor</span>
+                    </article>
+
+                    <article class="monitor-kpi monitor-kpi--warn bento-latency">
+                        <div class="monitor-kpi-top">
+                            <span class="monitor-kpi-label">Latencia p95</span>
+                            <span class="monitor-kpi-chip">típica</span>
+                        </div>
+                        <strong class="monitor-kpi-value" data-monitoreo-p95
+                                th:text="${monitor.latenciaP95() + ' ms'}">-</strong>
+                        <div class="monitor-spark" data-spark="latencia" style="--spark-color: var(--warn);" aria-hidden="true"></div>
+                        <span class="monitor-kpi-foot">Tiempo de respuesta</span>
+                    </article>
+
+                    <article class="monitor-kpi monitor-kpi--online bento-online">
+                        <div class="monitor-kpi-top">
+                            <span class="monitor-kpi-label">En línea</span>
                             <span class="monitor-kpi-chip">2 min</span>
                         </div>
                         <strong class="monitor-kpi-value" data-monitoreo-en-linea
                                 th:text="${monitor.actividad().usuariosEnLinea()}">-</strong>
-                        <span class="monitor-kpi-foot">Cuentas usando la plataforma</span>
+                        <span class="monitor-kpi-foot">Usuarios activos ahora</span>
                     </article>
 
-                    <article class="monitor-kpi monitor-kpi--ok" data-kpi="disponibilidad">
-                        <div class="monitor-kpi-top">
-                            <span class="monitor-kpi-label">Estado general</span>
-                            <span class="monitor-kpi-chip" data-monitoreo-disponibilidad-chip
-                                  th:text="${monitor.peticiones() == 0 ? 'sin visitas' : 'últimos 30 min'}">últimos 30 min</span>
-                        </div>
-                        <strong class="monitor-kpi-value" data-monitoreo-disponibilidad
-                                th:text="${monitor.disponibilidad() + '%'}">-</strong>
-                        <svg class="monitor-spark" data-spark="disponibilidad" viewBox="0 0 160 44"
-                             preserveAspectRatio="none" aria-hidden="true">
-                            <polyline data-spark-line points=""></polyline>
-                        </svg>
-                        <span class="monitor-kpi-foot">Visitas que respondieron bien</span>
-                    </article>
-
-                    <article class="monitor-kpi monitor-kpi--danger">
-                        <div class="monitor-kpi-top">
-                            <span class="monitor-kpi-label">Problemas técnicos</span>
-                            <span class="monitor-kpi-chip">errores</span>
-                        </div>
-                        <strong class="monitor-kpi-value" data-monitoreo-errores-count
-                                th:text="${monitor.erroresServidor()}">-</strong>
-                        <svg class="monitor-spark" data-spark="errores" viewBox="0 0 160 44"
-                             preserveAspectRatio="none" aria-hidden="true">
-                            <polyline data-spark-line points=""></polyline>
-                        </svg>
-                        <span class="monitor-kpi-foot">Visitas que no se pudieron completar</span>
-                    </article>
-
-                    <article class="monitor-kpi monitor-kpi--warn monitor-kpi--latency">
-                        <div class="monitor-kpi-top">
-                            <span class="monitor-kpi-label">Velocidad del sitio</span>
-                            <span class="monitor-kpi-chip">tiempo típico</span>
-                        </div>
-                        <strong class="monitor-kpi-value" data-monitoreo-p95
-                                th:text="${monitor.latenciaP95() + ' ms'}">-</strong>
-                        <svg class="monitor-spark" data-spark="latencia" viewBox="0 0 160 44"
-                             preserveAspectRatio="none" aria-hidden="true">
-                            <polyline data-spark-line points=""></polyline>
-                        </svg>
-                        <span class="monitor-kpi-foot">Cuánto tarda en abrir una página</span>
-                    </article>
-
-                    <article class="monitor-kpi monitor-kpi--certificates">
-                        <div class="monitor-kpi-top">
-                            <span class="monitor-kpi-label">Certificados emitidos</span>
-                            <span class="monitor-kpi-chip">reciente</span>
-                        </div>
-                        <strong class="monitor-kpi-value" data-monitoreo-certificados
-                                th:text="${monitor.actividad().certificados()}">-</strong>
-                        <span class="monitor-kpi-foot">Certificados vigentes generados</span>
-                    </article>
-
-                    <article class="monitor-kpi monitor-kpi--payments">
-                        <div class="monitor-kpi-top">
-                            <span class="monitor-kpi-label">Pagos confirmados</span>
-                            <span class="monitor-kpi-chip">reciente</span>
-                        </div>
-                        <strong class="monitor-kpi-value" data-monitoreo-pagos
-                                th:text="${monitor.actividad().pagos()}">-</strong>
-                        <span class="monitor-kpi-foot">Cobros aprobados en la plataforma</span>
-                    </article>
-                </section>
-
-                <div class="monitor-grid monitor-grid--resources" aria-label="Recursos del servidor en vivo">
-                    <section class="monitor-card monitor-card--resource" aria-labelledby="monitor-cpu">
+                    <section class="monitor-card monitor-card--resource bento-cpu" aria-labelledby="monitor-cpu">
                         <header class="monitor-card-head">
                             <div>
                                 <span class="monitor-card-kicker">Servidor</span>
-                                <h2 id="monitor-cpu">Trabajo del procesador</h2>
+                                <h2 id="monitor-cpu">CPU del proceso</h2>
                             </div>
-                            <span class="monitor-card-note">En vivo</span>
+                            <span class="monitor-card-note">Último minuto</span>
                         </header>
                         <div class="monitor-resource">
                             <div class="monitor-resource-value">
                                 <strong data-monitoreo-cpu th:text="${monitor.cpu() + '%'}">-</strong>
-                                <span>Ocupación actual</span>
+                                <span>Uso actual</span>
                             </div>
                             <svg class="monitor-resource-chart" viewBox="0 0 300 130" role="img"
-                                 aria-label="Trabajo del procesador durante el último minuto"
-                                 data-grafico-cpu>
+                                 aria-label="Trabajo del procesador durante el último minuto" data-grafico-cpu>
                                 <defs>
                                     <linearGradient id="monitor-recurso-cpu" x1="0" y1="0" x2="0" y2="1">
-                                        <stop class="monitor-stop-ok" offset="0%" stop-opacity=".5"></stop>
-                                        <stop class="monitor-stop-ok" offset="100%" stop-opacity=".02"></stop>
+                                        <stop class="monitor-stop-ok" offset="0%" stop-opacity=".45"></stop>
+                                        <stop class="monitor-stop-ok" offset="100%" stop-opacity="0"></stop>
                                     </linearGradient>
                                 </defs>
                                 <g class="monitor-resource-grid" aria-hidden="true">
@@ -147,8 +112,7 @@
                                 </g>
                                 <path class="monitor-recurso-area is-cpu" data-area-cpu d=""></path>
                                 <path class="monitor-recurso-linea is-cpu" data-linea-cpu d=""></path>
-                                <line class="monitor-crosshair" data-crosshair-cpu
-                                      x1="8" y1="12" x2="8" y2="112"></line>
+                                <line class="monitor-crosshair" data-crosshair-cpu x1="8" y1="12" x2="8" y2="112"></line>
                             </svg>
                         </div>
                         <footer class="monitor-card-foot">
@@ -157,30 +121,28 @@
                                 <span>máx <b data-monitoreo-cpu-max>-</b></span>
                                 <span>prom <b data-monitoreo-cpu-prom>-</b></span>
                             </span>
-                            <span class="monitor-card-note">Último minuto</span>
                         </footer>
                     </section>
 
-                    <section class="monitor-card monitor-card--resource" aria-labelledby="monitor-memoria">
+                    <section class="monitor-card monitor-card--resource bento-mem" aria-labelledby="monitor-memoria">
                         <header class="monitor-card-head">
                             <div>
                                 <span class="monitor-card-kicker">Servidor</span>
-                                <h2 id="monitor-memoria">Memoria en uso</h2>
+                                <h2 id="monitor-memoria">Memoria JVM</h2>
                             </div>
-                            <span class="monitor-card-note">En vivo</span>
+                            <span class="monitor-card-note">Último minuto</span>
                         </header>
                         <div class="monitor-resource">
                             <div class="monitor-resource-value">
                                 <strong data-monitoreo-memoria th:text="${monitor.memoria() + '%'}">-</strong>
-                                <span>Espacio ocupado</span>
+                                <span>Uso actual</span>
                             </div>
                             <svg class="monitor-resource-chart" viewBox="0 0 300 130" role="img"
-                                 aria-label="Memoria en uso durante el último minuto"
-                                 data-grafico-memoria>
+                                 aria-label="Memoria en uso durante el último minuto" data-grafico-memoria>
                                 <defs>
                                     <linearGradient id="monitor-recurso-memoria" x1="0" y1="0" x2="0" y2="1">
-                                        <stop class="monitor-stop-memory" offset="0%" stop-opacity=".5"></stop>
-                                        <stop class="monitor-stop-memory" offset="100%" stop-opacity=".02"></stop>
+                                        <stop class="monitor-stop-memory" offset="0%" stop-opacity=".45"></stop>
+                                        <stop class="monitor-stop-memory" offset="100%" stop-opacity="0"></stop>
                                     </linearGradient>
                                 </defs>
                                 <g class="monitor-resource-grid" aria-hidden="true">
@@ -190,8 +152,7 @@
                                 </g>
                                 <path class="monitor-recurso-area is-memoria" data-area-memoria d=""></path>
                                 <path class="monitor-recurso-linea is-memoria" data-linea-memoria d=""></path>
-                                <line class="monitor-crosshair" data-crosshair-memoria
-                                      x1="8" y1="12" x2="8" y2="112"></line>
+                                <line class="monitor-crosshair" data-crosshair-memoria x1="8" y1="12" x2="8" y2="112"></line>
                             </svg>
                         </div>
                         <footer class="monitor-card-foot">
@@ -200,117 +161,10 @@
                                 <span>máx <b data-monitoreo-memoria-max>-</b></span>
                                 <span>prom <b data-monitoreo-memoria-prom>-</b></span>
                             </span>
-                            <span class="monitor-card-note">Último minuto</span>
                         </footer>
                     </section>
-                </div>
 
-                <section class="monitor-card monitor-card--business" aria-labelledby="monitor-actividad">
-                    <header class="monitor-card-head">
-                        <div>
-                            <span class="monitor-card-kicker">Comunidad</span>
-                            <h2 id="monitor-actividad">Qué está pasando en la plataforma</h2>
-                        </div>
-                        <span class="monitor-card-note">Últimas 24 horas y últimos 7 días</span>
-                    </header>
-                    <div class="monitor-business">
-                        <ul class="monitor-funnel">
-                            <li class="monitor-funnel-row" data-funnel="altas">
-                                <span>Cuentas nuevas</span>
-                                <span class="monitor-funnel-track"><span></span></span>
-                                <strong data-monitoreo-altas th:text="${monitor.actividad().altas()}">-</strong>
-                            </li>
-                            <li class="monitor-funnel-row" data-funnel="matriculas">
-                                <span>Matrículas</span>
-                                <span class="monitor-funnel-track"><span></span></span>
-                                <strong data-monitoreo-matriculas th:text="${monitor.actividad().matriculas()}">-</strong>
-                            </li>
-                            <li class="monitor-funnel-row" data-funnel="lecciones">
-                                <span>Clases vistas</span>
-                                <span class="monitor-funnel-track"><span></span></span>
-                                <strong data-monitoreo-lecciones th:text="${monitor.actividad().lecciones()}">-</strong>
-                            </li>
-                            <li class="monitor-funnel-row" data-funnel="cuestionarios">
-                                <span>Ejercicios aprobados</span>
-                                <span class="monitor-funnel-track"><span></span></span>
-                                <strong data-monitoreo-cuestionarios
-                                        th:text="${monitor.actividad().cuestionariosAprobados()}">-</strong>
-                            </li>
-                            <li class="monitor-funnel-row" data-funnel="certificados">
-                                <span>Certificados emitidos</span>
-                                <span class="monitor-funnel-track"><span></span></span>
-                                <strong data-monitoreo-certificados
-                                        th:text="${monitor.actividad().certificados()}">-</strong>
-                            </li>
-                            <li class="monitor-funnel-row" data-funnel="pagos">
-                                <span>Pagos confirmados</span>
-                                <span class="monitor-funnel-track"><span></span></span>
-                                <strong data-monitoreo-pagos th:text="${monitor.actividad().pagos()}">-</strong>
-                            </li>
-                            <li class="monitor-funnel-row" data-funnel="pagos-fallidos">
-                                <span>Pagos rechazados</span>
-                                <span class="monitor-funnel-track"><span></span></span>
-                                <strong data-monitoreo-pagos-fallidos
-                                        th:text="${monitor.actividad().pagosFallidos()}">-</strong>
-                            </li>
-                        </ul>
-                        <div class="monitor-business-chart">
-                            <svg class="monitor-chart" viewBox="0 0 900 250" role="img"
-                                 aria-label="Tendencia de matrículas, pagos y certificados durante los últimos siete días"
-                                 data-grafico-actividad>
-                                <defs>
-                                    <linearGradient id="monitor-tendencia-inscripciones" x1="0" y1="0" x2="0" y2="1">
-                                        <stop class="monitor-stop-ok" offset="0%" stop-opacity=".36"></stop>
-                                        <stop class="monitor-stop-ok" offset="100%" stop-opacity="0"></stop>
-                                    </linearGradient>
-                                    <linearGradient id="monitor-tendencia-pagos" x1="0" y1="0" x2="0" y2="1">
-                                        <stop class="monitor-stop-warn" offset="0%" stop-opacity=".32"></stop>
-                                        <stop class="monitor-stop-warn" offset="100%" stop-opacity="0"></stop>
-                                    </linearGradient>
-                                    <linearGradient id="monitor-tendencia-certificados" x1="0" y1="0" x2="0" y2="1">
-                                        <stop class="monitor-stop-certificates" offset="0%" stop-opacity=".3"></stop>
-                                        <stop class="monitor-stop-certificates" offset="100%" stop-opacity="0"></stop>
-                                    </linearGradient>
-                                </defs>
-                                <g class="monitor-chart-grid" aria-hidden="true">
-                                    <line x1="40" y1="40" x2="860" y2="40"></line>
-                                    <line x1="40" y1="125" x2="860" y2="125"></line>
-                                    <line x1="40" y1="210" x2="860" y2="210"></line>
-                                </g>
-                                <g class="admin-axis-y" aria-hidden="true">
-                                    <text x="8" y="44" data-eje-actividad-max>-</text>
-                                    <text x="8" y="214">0</text>
-                                </g>
-                                <g data-curvas-actividad>
-                                    <path class="monitor-area monitor-area--tendencia is-inscripciones"
-                                          data-area-actividad="inscripciones" d=""></path>
-                                    <path class="monitor-area monitor-area--tendencia is-pagos"
-                                          data-area-actividad="pagos" d=""></path>
-                                    <path class="monitor-area monitor-area--tendencia is-certificados"
-                                          data-area-actividad="certificados" d=""></path>
-                                    <path class="monitor-trazo is-inscripciones"
-                                          data-curva-actividad="inscripciones" d=""></path>
-                                    <path class="monitor-trazo is-pagos"
-                                          data-curva-actividad="pagos" d=""></path>
-                                    <path class="monitor-trazo is-certificados"
-                                          data-curva-actividad="certificados" d=""></path>
-                                    <g data-puntos-actividad></g>
-                                </g>
-                                <line class="monitor-crosshair" data-crosshair-actividad
-                                      x1="40" y1="40" x2="40" y2="210"></line>
-                                <g class="admin-axis-x" aria-hidden="true" data-eje-actividad></g>
-                            </svg>
-                            <p class="monitor-legend">
-                                <span><i class="admin-dot admin-dot--ok"></i>Matrículas</span>
-                                <span><i class="admin-dot admin-dot--warn"></i>Pagos</span>
-                                <span><i class="admin-dot admin-dot--certificates"></i>Certificados</span>
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <div class="monitor-grid monitor-grid--signal">
-                    <section class="monitor-card" aria-labelledby="monitor-incidentes">
+                    <section class="monitor-card bento-incidents" aria-labelledby="monitor-incidentes">
                         <header class="monitor-card-head">
                             <div>
                                 <span class="monitor-card-kicker">Avisos</span>
@@ -324,17 +178,14 @@
                                 <time th:text="${incidente.cuando()}">-</time>
                             </li>
                         </ul>
-                        <p class="monitor-empty" data-monitoreo-sin-incidentes
-                           th:if="${#lists.isEmpty(monitor.incidentes())}">
-                            Todo funciona con normalidad.
-                        </p>
+                        <p class="monitor-empty" data-monitoreo-sin-incidentes th:if="${#lists.isEmpty(monitor.incidentes())}">Todo funciona con normalidad.</p>
                     </section>
 
-                    <section class="monitor-card monitor-card--services" aria-labelledby="monitor-servicios">
+                    <section class="monitor-card bento-services" aria-labelledby="monitor-servicios">
                         <header class="monitor-card-head">
                             <div>
                                 <span class="monitor-card-kicker">Servicios</span>
-                                <h2 id="monitor-servicios">Lo que hace funcionar la plataforma</h2>
+                                <h2 id="monitor-servicios">Servicios clave</h2>
                             </div>
                         </header>
                         <ul class="monitor-services" data-monitoreo-servicios>
@@ -351,7 +202,7 @@
                             </li>
                         </ul>
                     </section>
-                </div>
+                </section>
 
                 <div class="monitor-tooltip" data-monitoreo-tooltip role="tooltip" hidden></div>
             </div>

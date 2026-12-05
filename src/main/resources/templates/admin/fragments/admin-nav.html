@@ -15,67 +15,67 @@
     <nav class="panel-nav" aria-label="Panel administrativo">
         <a class="panel-nav-link" th:href="@{/admin}"
            th:attr="aria-current=${activo == 'inicio'} ? 'page' : null">
-            <i class="ico" data-lucide="house" aria-hidden="true"></i>
+            <i class="ico ph ph-house"  aria-hidden="true"></i>
             <span>Inicio</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/usuarios}"
            th:attr="aria-current=${activo == 'usuarios'} ? 'page' : null">
-            <i class="ico" data-lucide="users" aria-hidden="true"></i>
+            <i class="ico ph ph-users"  aria-hidden="true"></i>
             <span>Usuarios</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/cursos}"
            th:attr="aria-current=${activo == 'cursos'} ? 'page' : null">
-            <i class="ico" data-lucide="book-open" aria-hidden="true"></i>
+            <i class="ico ph ph-book-open"  aria-hidden="true"></i>
             <span>Cursos</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/modulos}"
            th:attr="aria-current=${activo == 'modulos'} ? 'page' : null">
-            <i class="ico" data-lucide="layout-grid" aria-hidden="true"></i>
+            <i class="ico ph ph-squares-four"  aria-hidden="true"></i>
             <span>Módulos</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/videos}"
            th:attr="aria-current=${activo == 'videos'} ? 'page' : null">
-            <i class="ico" data-lucide="square-play" aria-hidden="true"></i>
+            <i class="ico ph ph-monitor-play"  aria-hidden="true"></i>
             <span>Videos</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/ejercicios}"
            th:attr="aria-current=${activo == 'ejercicios'} ? 'page' : null">
-            <i class="ico" data-lucide="file-text" aria-hidden="true"></i>
+            <i class="ico ph ph-file-text"  aria-hidden="true"></i>
             <span>Ejercicios</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/certificados}"
            th:attr="aria-current=${activo == 'certificados'} ? 'page' : null">
-            <i class="ico" data-lucide="award" aria-hidden="true"></i>
+            <i class="ico ph ph-medal"  aria-hidden="true"></i>
             <span>Certificados</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/reportes}"
            th:attr="aria-current=${activo == 'reportes'} ? 'page' : null">
-            <i class="ico" data-lucide="bar-chart-3" aria-hidden="true"></i>
+            <i class="ico ph ph-chart-bar"  aria-hidden="true"></i>
             <span>Reportes</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/monitoreo}"
            th:attr="aria-current=${activo == 'monitoreo'} ? 'page' : null">
-            <i class="ico" data-lucide="activity" aria-hidden="true"></i>
+            <i class="ico ph ph-pulse"  aria-hidden="true"></i>
             <span>Monitoreo</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/auditoria}"
            th:attr="aria-current=${activo == 'auditoria'} ? 'page' : null">
-            <i class="ico" data-lucide="scroll-text" aria-hidden="true"></i>
+            <i class="ico ph ph-scroll"  aria-hidden="true"></i>
             <span>Auditoría</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/admin/configuracion}"
            th:attr="aria-current=${activo == 'configuracion'} ? 'page' : null">
-            <i class="ico" data-lucide="settings" aria-hidden="true"></i>
+            <i class="ico ph ph-gear"  aria-hidden="true"></i>
             <span>Configuración</span>
         </a>
     </nav>
@@ -83,7 +83,7 @@
     <div class="panel-sidebar-foot">
         <form th:action="@{/logout}" method="post">
             <button class="panel-side-link panel-logout" type="submit">
-                <i class="ico" data-lucide="log-out" aria-hidden="true"></i>
+                <i class="ico ph ph-sign-out"  aria-hidden="true"></i>
                 <span>Cerrar sesión</span>
             </button>
         </form>
@@ -98,7 +98,7 @@
     </div>
 
     <form class="panel-search" role="search" th:action="@{/admin/buscar}" method="get">
-        <i class="ico" data-lucide="search" aria-hidden="true"></i>
+        <i class="ico ph ph-magnifying-glass"  aria-hidden="true"></i>
         <label class="sr-only" for="admin-buscar">Buscar en todo el panel</label>
         <input id="admin-buscar" name="q" type="search" th:value="${query}"
                placeholder="Buscar usuarios, cursos o contenido…" autocomplete="off">
@@ -107,7 +107,7 @@
     <div class="panel-account">
         <details class="panel-notify" data-panel-menu>
             <summary class="panel-icon-btn" aria-label="Ver notificaciones" title="Notificaciones">
-                <i class="ico" data-lucide="bell" aria-hidden="true"></i>
+                <i class="ico ph ph-bell"  aria-hidden="true"></i>
                 <span class="panel-notify-count" id="admin-notify-badge"
                       th:if="${adminUnread != null and adminUnread > 0}"
                       th:text="${adminUnread > 9 ? '9+' : adminUnread}"
@@ -132,8 +132,8 @@
 
         <button class="theme-toggle panel-theme" type="button" data-theme-toggle
                 aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
-            <i class="ico ico-moon" data-lucide="moon" aria-hidden="true"></i>
-            <i class="ico ico-sun" data-lucide="sun" aria-hidden="true"></i>
+            <i class="ico ico-moon ph ph-moon"  aria-hidden="true"></i>
+            <i class="ico ico-sun ph ph-sun"  aria-hidden="true"></i>
         </button>
 
         <details class="panel-menu" data-panel-menu>
@@ -145,7 +145,9 @@
                     <span th:unless="${usuarioActual.hasAvatar()}"
                           th:text="${usuarioActual.initials()}">LF</span>
                 </span>
-                <i class="ico panel-menu-chevron" data-lucide="chevron-down" aria-hidden="true"></i>
+                <span class="panel-menu-role-inline"
+                      th:text="${usuarioActual != null and usuarioActual.rol() == 'ADMIN' ? 'Admin' : (usuarioActual != null ? usuarioActual.rolLabel() : 'Admin')}">Admin</span>
+                <i class="ico panel-menu-chevron ph ph-caret-down"  aria-hidden="true"></i>
             </summary>
             <div class="panel-menu-pop panel-menu-pop--account">
                 <div class="panel-menu-identity">

@@ -10,7 +10,6 @@ import com.mundomanitas.api.dto.admin.ResumenReporte;
 import com.mundomanitas.api.dto.admin.VerificacionSistema;
 import com.mundomanitas.api.model.Curso;
 import com.mundomanitas.api.model.Inscripcion;
-import com.mundomanitas.api.model.Usuario;
 import com.mundomanitas.api.repository.AdminStatsRepository;
 import com.mundomanitas.api.repository.CertificadoRepository;
 import com.mundomanitas.api.repository.CursoRepository;
@@ -201,23 +200,30 @@ public class AdminDashboardService {
     public List<VerificacionSistema> sistema() {
         List<VerificacionSistema> checks = new ArrayList<>();
         try {
-            long total = users.count();
-            checks.add(new VerificacionSistema("Base de datos", total + " cuentas respondiendo", true));
+            users.count();
+            checks.add(new VerificacionSistema("Base de datos", "PostgreSQL conectada", true));
         } catch (Exception exception) {
             checks.add(new VerificacionSistema("Base de datos", "Sin respuesta de PostgreSQL", false));
         }
-        long hours = ManagementFactory.getRuntimeMXBean().getUptime() / 3_600_000;
-        checks.add(new VerificacionSistema("Servidor", "activo desde hace " + hours + " h", true));
-        checks.add(new VerificacionSistema("Plataforma", "Spring Boot " + SpringBootVersion.getVersion()
-                + " · Java " + System.getProperty("java.version"), true));
 
-        String lastUpdate = users.findAll().stream()
-                .map(Usuario::getFechaActualizacion)
-                .filter(java.util.Objects::nonNull)
-                .max(Comparator.naturalOrder())
-                .map(format::completo)
-                .orElse("Sin actualizaciones registradas");
-        checks.add(new VerificacionSistema("Última actualización", lastUpdate, true));
+        long minutos = ManagementFactory.getRuntimeMXBean().getUptime() / 60_000;
+        String actividad;
+        if (minutos < 1) {
+            actividad = "menos de 1 min";
+        } else if (minutos < 60) {
+            actividad = minutos + " min";
+        } else {
+            long horas = minutos / 60;
+            long resto = minutos % 60;
+            actividad = horas + " h" + (resto > 0 ? " " + resto + " min" : "");
+        }
+        checks.add(new VerificacionSistema("Servidor", "activo desde hace " + actividad, true));
+
+        String spring = SpringBootVersion.getVersion();
+        checks.add(new VerificacionSistema("Plataforma", "Spring Boot " + (spring == null ? "?" : spring)
+                + " · Java " + System.getProperty("java.version"), true));
+        checks.add(new VerificacionSistema("Última actualización",
+                format.completo(OffsetDateTime.now()), true));
         return checks;
     }
 

@@ -226,7 +226,7 @@ El detalle del build, las variables de entorno y los problemas comunes está en
 | Build | Maven con wrapper incluido |
 | Pruebas | JUnit 5 + AssertJ + Mockito (421 pruebas) |
 | Métricas | Spring Boot Actuator + Micrometer/Prometheus |
-| Iconos | Lucide local en `static/vendor/` |
+| Iconos | Phosphor Icons local en `static/vendor/phosphor/` |
 
 ## Requisitos
 

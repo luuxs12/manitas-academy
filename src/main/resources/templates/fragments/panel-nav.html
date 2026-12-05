@@ -17,55 +17,55 @@
     <nav class="panel-nav" aria-label="Panel del estudiante">
         <a class="panel-nav-link" th:href="@{/panel}"
            th:attr="aria-current=${activo == 'inicio'} ? 'page' : null">
-            <i class="ico" data-lucide="house" aria-hidden="true"></i>
+            <i class="ico ph ph-house"  aria-hidden="true"></i>
             <span>Inicio</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/panel/cursos}"
            th:attr="aria-current=${activo == 'cursos'} ? 'page' : null">
-            <i class="ico" data-lucide="book-open" aria-hidden="true"></i>
+            <i class="ico ph ph-book-open"  aria-hidden="true"></i>
             <span>Mis cursos</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/panel/explorar}"
            th:attr="aria-current=${activo == 'explorar'} ? 'page' : null">
-            <i class="ico" data-lucide="search" aria-hidden="true"></i>
+            <i class="ico ph ph-magnifying-glass"  aria-hidden="true"></i>
             <span>Inscribirme a cursos</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/panel/certificados}"
            th:attr="aria-current=${activo == 'certificados'} ? 'page' : null">
-            <i class="ico" data-lucide="award" aria-hidden="true"></i>
+            <i class="ico ph ph-medal"  aria-hidden="true"></i>
             <span>Certificados</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/panel/accesibilidad}"
            th:attr="aria-current=${activo == 'accesibilidad'} ? 'page' : null">
-            <i class="ico" data-lucide="accessibility" aria-hidden="true"></i>
+            <i class="ico ph ph-person-arms-spread"  aria-hidden="true"></i>
             <span>Accesibilidad</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/panel/facturacion}"
            th:attr="aria-current=${activo == 'facturacion'} ? 'page' : null">
-            <i class="ico" data-lucide="receipt-text" aria-hidden="true"></i>
+            <i class="ico ph ph-receipt"  aria-hidden="true"></i>
             <span>Facturación</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/panel/perfil}"
            th:attr="aria-current=${activo == 'perfil'} ? 'page' : null">
-            <i class="ico" data-lucide="user" aria-hidden="true"></i>
+            <i class="ico ph ph-user"  aria-hidden="true"></i>
             <span>Mi perfil</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/panel/preferencias}"
            th:attr="aria-current=${activo == 'preferencias'} ? 'page' : null">
-            <i class="ico" data-lucide="settings" aria-hidden="true"></i>
+            <i class="ico ph ph-gear"  aria-hidden="true"></i>
             <span>Preferencias</span>
         </a>
 
         <a class="panel-nav-link" th:href="@{/panel/ayuda}"
            th:attr="aria-current=${activo == 'ayuda'} ? 'page' : null">
-            <i class="ico" data-lucide="circle-help" aria-hidden="true"></i>
+            <i class="ico ph ph-question"  aria-hidden="true"></i>
             <span>Ayuda</span>
         </a>
     </nav>
@@ -73,7 +73,7 @@
     <div class="panel-sidebar-foot">
         <form th:action="@{/logout}" method="post">
             <button class="panel-side-link panel-logout" type="submit">
-                <i class="ico" data-lucide="log-out" aria-hidden="true"></i>
+                <i class="ico ph ph-sign-out"  aria-hidden="true"></i>
                 <span>Cerrar sesión</span>
             </button>
         </form>
@@ -88,7 +88,7 @@
     <p class="panel-area">Área de estudiante</p>
 
     <form class="panel-search" role="search" th:action="@{/panel/explorar}" method="get">
-        <i class="ico" data-lucide="search" aria-hidden="true"></i>
+        <i class="ico ph ph-magnifying-glass"  aria-hidden="true"></i>
         <label class="sr-only" for="panel-buscar">Buscar cursos para inscribirme</label>
         <input id="panel-buscar" name="q" type="search" th:value="${query}"
                placeholder="Buscar cursos para inscribirme…" autocomplete="off">
@@ -97,7 +97,7 @@
     <div class="panel-account">
         <details class="panel-notify" data-panel-menu>
             <summary class="panel-icon-btn" aria-label="Ver notificaciones" title="Notificaciones">
-                <i class="ico" data-lucide="bell" aria-hidden="true"></i>
+                <i class="ico ph ph-bell"  aria-hidden="true"></i>
                 <span class="panel-notify-count" th:if="${unreadContar > 0}"
                       th:text="${unreadContar > 9 ? '9+' : unreadContar}"
                       aria-label="Avisos sin leer">0</span>
@@ -123,8 +123,8 @@
 
         <button class="theme-toggle panel-theme" type="button" data-theme-toggle
                 aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
-            <i class="ico ico-moon" data-lucide="moon" aria-hidden="true"></i>
-            <i class="ico ico-sun" data-lucide="sun" aria-hidden="true"></i>
+            <i class="ico ico-moon ph ph-moon"  aria-hidden="true"></i>
+            <i class="ico ico-sun ph ph-sun"  aria-hidden="true"></i>
         </button>
 
         <details class="panel-menu" data-panel-menu>
@@ -136,7 +136,7 @@
                     <span th:unless="${usuarioActual.hasAvatar()}"
                           th:text="${usuarioActual.initials()}">LM</span>
                 </span>
-                <i class="ico panel-menu-chevron" data-lucide="chevron-down" aria-hidden="true"></i>
+                <i class="ico panel-menu-chevron ph ph-caret-down"  aria-hidden="true"></i>
             </summary>
 
             <div class="panel-menu-pop">
